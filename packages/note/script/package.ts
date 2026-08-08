@@ -1,10 +1,11 @@
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
-import { paths } from "../tools/paths.ts";
-import { AnkiConnect, getVersion } from "../tools/util.js";
+import { paths } from "#/tools/paths.ts";
+import { AnkiConnect, getVersion } from "#/tools/util.js";
+import { constants } from "#/src/lib/contants";
 
 class Script {
-  DECK_NAME = "Kiku"; // change if needed
+  DECK_NAME = constants.NOTE_TYPE; // change if needed
 
   async ensureReleaseDir() {
     await mkdir(paths["@/.release/"], { recursive: true });
